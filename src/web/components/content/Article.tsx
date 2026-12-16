@@ -1,6 +1,4 @@
 import type { FC } from "hono/jsx"
-import { Footer } from "../footer/Footer"
-import { CartFooter } from "../cart/CartFooter"
 import { ListProducts } from "../products/ListProduct"
 import type { products } from "../products/ListProduct.model"
 
@@ -45,14 +43,6 @@ const products: products[] = [
 
 export const ArticleContent: FC = () => (
     <article class="menu menu--editorial catalog" aria-label="Cardápio da Casa do Almoço">
-        <header class="restaurant">
-            <img class="restaurant__logo" src="/img/logo-casa-do-almoco.svg" width="56" height="56" alt="" aria-hidden="true" />
-            <div class="restaurant__copy">
-                <h1>Casa do Almoço</h1>
-                <p>Entrega a partir das 11h</p>
-            </div>
-        </header>
-
         <section class="catalog-heading" aria-labelledby="catalog-title">
             <h2 id="catalog-title">Cardápio</h2>
         </section>
@@ -105,17 +95,10 @@ export const ArticleContent: FC = () => (
 
         <p class="catalog-note">Cardápio demonstrativo. Itens e valores são exemplos.</p>
 
-        <Footer>
-            <CartFooter priceStr="0,00" totalItens={0} />
-        </Footer>
-
         <dialog class="cart-dialog" data-cart-dialog aria-labelledby="cart-title">
             <div class="cart-dialog__content">
                 <header class="cart-dialog__header">
-                    <div>
-                        <p class="eyebrow">Casa do Almoço</p>
-                        <h2 id="cart-title">Seu pedido</h2>
-                    </div>
+                    <h2 id="cart-title">Seu pedido</h2>
                     <button class="icon-button" type="button" data-cart-close aria-label="Fechar pedido">×</button>
                 </header>
                 <p class="cart-empty" data-cart-empty>Seu pedido está vazio. Adicione um prato para começar.</p>
@@ -124,8 +107,12 @@ export const ArticleContent: FC = () => (
                     <span>Total do pedido</span>
                     <strong data-cart-dialog-total>R$ 0,00</strong>
                 </div>
-                <button class="cart-continue" type="button" data-cart-close>Continuar escolhendo</button>
-                <p class="catalog-note">Demonstração: o pedido não será enviado.</p>
+                <div class="cart-dialog__actions">
+                    <button class="cart-save-order" type="button" data-order-save disabled>Salvar pedido neste dispositivo</button>
+                    <button class="cart-continue" type="button" data-cart-close>Continuar escolhendo</button>
+                </div>
+                <p class="order-save-status" data-order-save-status role="status" aria-live="polite"></p>
+                <p class="catalog-note">O pedido ficará salvo neste dispositivo e não será enviado ao restaurante.</p>
             </div>
         </dialog>
     </article>
