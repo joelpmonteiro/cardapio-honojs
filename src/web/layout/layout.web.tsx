@@ -26,7 +26,7 @@ export const LayoutWeb = (props: ISitePropsData) => {
 
             <body>
                 ${props.children}
-                <script src="/catalog.js" defer></script>
+                ${props.includeCatalogScript === false ? "" : html`<script src="/catalog.js" defer></script>`}
             </body>
         </html>
     `

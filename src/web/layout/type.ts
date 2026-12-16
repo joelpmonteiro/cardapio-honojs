@@ -3,5 +3,6 @@ export interface ISitePropsData {
     content?: string,
     image?: string,
     children?: any,
-    description?: string
+    description?: string,
+    includeCatalogScript?: boolean
 }
