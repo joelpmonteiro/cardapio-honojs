@@ -1,0 +1,1 @@
+export interface ICartFooter { priceStr: string, totalItens: number }

@@ -20,12 +20,13 @@ export const LayoutWeb = (props: ISitePropsData) => {
                 <meta property="og:title" content="${props.title}">
                 <meta property="og:image" content="${props.image}">
 
-                <link rel="stylesheet" href="/public/css/styles.css">
+                <link rel="stylesheet" href="/css/styles.css">
 
             </head>
 
             <body>
                 ${props.children}
+                <script src="/catalog.js" defer></script>
             </body>
         </html>
     `

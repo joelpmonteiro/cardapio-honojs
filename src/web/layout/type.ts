@@ -2,6 +2,6 @@ export interface ISitePropsData {
     title?: string,
     content?: string,
     image?: string,
-    children: any,
+    children?: any,
     description?: string
 }

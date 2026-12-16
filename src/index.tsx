@@ -4,9 +4,7 @@ const app = new Hono()
 
 app.get('/', (c) => {
   return c.html(
-    <HomeContent>
-      <span>joel</span>
-    </HomeContent>
+    <HomeContent/>
   )
 })
 

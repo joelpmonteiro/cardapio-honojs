@@ -3,6 +3,6 @@ import type { ISection } from "./section.model";
 
 
 
-export const Section = (props:ISection) => (
-    <section>${props.content}</section>
+export const Section: FC<{ children: any, className: string }> = (props) => (
+    <section class={props.className}>{props.children}</section>
 );
