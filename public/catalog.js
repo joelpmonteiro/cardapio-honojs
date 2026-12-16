@@ -272,6 +272,7 @@ function saveCurrentOrder() {
   orderSaveStatus.textContent = "Pedido salvo no histórico. Seu carrinho continua aqui.";
   orderStatus.textContent = "Pedido salvo neste dispositivo. Consulte-o no histórico.";
   renderCart();
+  cartDialog.close();
 }
 
 function createQuantityButton(label, action, item, text) {
